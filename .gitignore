@@ -181,7 +181,7 @@ cython_debug/
 .cursorindexingignore
 
 # Dataset files
-data/*.csv  
-#dice a Git di ignorare i file CSV direttamente dentro data, compresi i due dataset.
+# Ignore the CSV files directly inside data (including the two datasets).
+data/*.csv
+# Ignore any ZIP archives in the same folder.
 data/*.zip
-# dice a Git di ignorare eventuali archivi ZIP nella stessa cartella.
