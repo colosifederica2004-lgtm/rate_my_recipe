@@ -125,7 +125,7 @@ def split_train_test(interactions, train_fraction=0.5, seed=DEFAULT_SEED):
 
 def build_evaluation_table(train, test):
     """Build a table with train statistics and test information per recipe.
-    
+
     Every recipe of the train set is kept, together with the statistics computed on the train set and the information on its test ratings.
 
     Parameters
@@ -138,10 +138,8 @@ def build_evaluation_table(train, test):
     Returns
     -------
     pandas.DataFrame
-        One row per recipe of the train set, with the columns recipe_id,
-        rating_count and average_rating (computed on the train set) and
-        test_sum and test_count (sum and number of the test ratings,
-        0 if the recipe has no test ratings).
+        Every recipe of the train set is kept, together with the statistics
+        computed on the train set and the information on its test ratings.
     """
 
     _validate_interactions(train)

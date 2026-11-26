@@ -99,8 +99,8 @@ def review_count_distribution(reviews_per_recipe):
 
 
 def ranking_comparison(simple_ranking, weighted_ranking, top_n=1000):
-    """Draw a boxplot of the number of ratimgs of the top recipes.
-    
+    """Draw a boxplot of the number of ratings of the top recipes.
+
     Compare the number of ratings received by recipes
     in the top results of the two ranking strategies.
 

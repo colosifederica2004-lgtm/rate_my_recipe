@@ -48,7 +48,7 @@ The Simple Average Ranking is retained as a baseline for comparison with the pro
 
 The parameter `m`, which controls how strongly recipes with few ratings are pulled towards the overall average, is set to 9. This value corresponds to the 90th percentile of the number of valid ratings per recipe.
 
-This is a data-driven choice, but it is not a universally optimal value. Choosing a different threshold could chnage the resulting ranking. 
+This is a data-driven choice, but it is not a universally optimal value. Choosing a different threshold could change the resulting ranking. 
 
 ## 6. Validation of the rankings
 
@@ -60,7 +60,7 @@ Only recipes with at least one rating in the test half can be evaluated. For the
 
 Results: Bayesian 4.916 against 4.683 for the simple average (top 100), and 4.864 against 4.630 (top 1,000).
 
-Limitations: the evaluation uses a single random split; the split is made on interactions, not on users, so the same user can appear in both halves; only recipes with ratings in both halves are evaluated. We did not run extra statistical tests.
+Limitations: the evaluation uses a single random split; the split is made on interactions, not on users, so the same user can appear in both halves; only recipes with ratings in both halves are evaluated. We did not run extra statistical tests. The top 100 and top 1,000 are selected among the recipes that have at least one test rating, not from the full ranking: selecting the top N first and then keeping only the recipes with test ratings would evaluate fewer recipes and could give different numbers.
 
 ## 7. Preparation time: invalid values and categories
 
