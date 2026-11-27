@@ -195,3 +195,79 @@ def category_shares_chart(shares, categories, title, xlabel):
     ax.legend(title="")
 
     return fig
+
+
+
+def validation_comparison_chart(results, baseline):
+    """
+    Create a bar chart comparing the mean test ratings
+    of the two ranking methods.
+
+    Parameters
+    ----------
+    results : pandas.DataFrame
+        DataFrame containing the validation results.
+    baseline : float
+        Mean test rating across all evaluated recipes.
+
+    Returns
+    -------
+    matplotlib.figure.Figure
+        The validation comparison chart.
+    """
+    top_values = sorted(results["top_n"].unique())
+    x = range(len(top_values))
+    width = 0.35
+
+    simple = (
+        results[results["method"] == "Simple average"]
+        .set_index("top_n")
+        .reindex(top_values)
+    )
+
+    bayesian = (
+        results[results["method"] == "Bayesian average"]
+        .set_index("top_n")
+        .reindex(top_values)
+    )
+
+    fig, ax = plt.subplots(figsize=(9, 5))
+
+    ax.bar(
+        [i - width / 2 for i in x],
+        simple["mean_test_rating"],
+        width,
+        label="Simple average"
+    )
+
+    ax.bar(
+        [i + width / 2 for i in x],
+        bayesian["mean_test_rating"],
+        width,
+        label="Bayesian average"
+    )
+
+    ax.axhline(
+        y=baseline,
+        linestyle="--",
+        color="gray",
+        label=f"Baseline: {baseline:.3f}"
+    )
+
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(top_values)
+
+    apply_style(
+        ax,
+        "Mean Rating Received in the Test Set",
+        "Top recipes",
+        "Mean test rating"
+    )
+
+    ax.set_ylim(4.5, 5.0)
+    ax.legend()
+
+    fig.tight_layout()
+
+    return fig
+

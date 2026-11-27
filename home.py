@@ -3,6 +3,7 @@
 import streamlit as st
 
 from recipe_project.analysis import load_recipes_with_stats
+from recipe_project.data_loader import load_interactions
 
 # --------------------------------------------------
 # DATA LOADING
@@ -11,18 +12,20 @@ from recipe_project.analysis import load_recipes_with_stats
 
 @st.cache_data
 def load_project_summary():
-    """Count the recipes, the valid ratings and the rated recipes."""
+    """Count recipes, excluded zero ratings, valid ratings, rated recipes."""
 
     recipes = load_recipes_with_stats(recipe_columns=["id"], how="left")
+    interactions = load_interactions(usecols=["rating"]) 
 
     total_recipes = len(recipes)
+    zero_ratings = int((interactions["rating"] == 0).sum())
     valid_ratings = int(recipes["rating_count"].sum())
     rated_recipes = int(recipes["rating_count"].notna().sum())
 
-    return total_recipes, valid_ratings, rated_recipes
+    return total_recipes, zero_ratings, valid_ratings, rated_recipes
 
-
-total_recipes, valid_ratings, rated_recipes = load_project_summary()
+(total_recipes, zero_ratings,
+ valid_ratings, rated_recipes) = load_project_summary()
 
 # --------------------------------------------------
 # CUSTOM STYLE
@@ -81,6 +84,34 @@ with button_four:
                  label="Characteristics", icon="🥕")
 
 
+# --------------------------------------------------
+# DATASET OVERVIEW
+# --------------------------------------------------
+
+st.subheader("The Dataset at a Glance")
+
+st.markdown(
+    '<p class="section-intro">'
+    'A collection of recipes and user ratings from Food.com.</p>',
+    unsafe_allow_html=True
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric("Total Recipes", f"{total_recipes:,}")
+
+with col2:
+    st.metric("Ratings of 0 (excluded)", f"{zero_ratings:,}")
+
+with col3:
+    st.metric("Valid Ratings", f"{valid_ratings:,}")
+
+with col4:
+    st.metric("Recipes with Ratings", f"{rated_recipes:,}")
+
+st.divider()
+
 st.subheader("The idea in three steps")
 
 problem_col, solution_col, proof_col = st.columns(3)
@@ -108,30 +139,6 @@ with proof_col:
             "On ratings the method had never seen, the Bayesian top 100 "
             "scores **4.916**, against **4.683** for the simple average."
         )
-
-
-# --------------------------------------------------
-# DATASET OVERVIEW
-# --------------------------------------------------
-
-st.subheader("The Dataset at a Glance")
-
-st.markdown(
-    '<p class="section-intro">'
-    'A collection of recipes and user ratings from Food.com.</p>',
-    unsafe_allow_html=True
-)
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.metric("Total Recipes", f"{total_recipes:,}")
-
-with col2:
-    st.metric("Valid Ratings", f"{valid_ratings:,}")
-
-with col3:
-    st.metric("Recipes with Ratings", f"{rated_recipes:,}")
 
 st.divider()
 
