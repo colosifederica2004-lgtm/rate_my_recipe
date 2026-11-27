@@ -95,9 +95,7 @@ def make_bar_chart(shares, categories, title, xaxis_title):
 
     return fig
 
-
 time_shares, ingredient_shares = load_characteristics_data()
-
 
 st.title("Recipe Characteristics")
 

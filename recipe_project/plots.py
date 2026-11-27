@@ -153,51 +153,6 @@ def ranking_comparison(simple_ranking, weighted_ranking, top_n=1000):
     return fig
 
 
-GROUP_LABELS = {
-    "all_recipes": "All Rated Recipes",
-    "top_recipes": "Bayesian Top 100"
-}
-
-
-def category_shares_chart(shares, categories, title, xlabel):
-    """Draw grouped bars comparing category shares.
-
-    shares: table with one row per category and the columns
-    'all_recipes' and 'top_recipes' (percentages).
-    categories: category names in the order to display.
-    """
-
-    data = shares.reindex(categories).rename_axis("Category").reset_index()
-
-    data = data.melt(
-        id_vars="Category",
-        var_name="Group",
-        value_name="Percentage"
-    )
-    data["Group"] = data["Group"].map(GROUP_LABELS)
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    sns.barplot(
-        data=data,
-        x="Category",
-        y="Percentage",
-        hue="Group",
-        ax=ax
-    )
-
-    for container in ax.containers:
-        ax.bar_label(container, fmt="%.1f", padding=2)
-
-    ax.set_title(title)
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel("Percentage of Recipes (%)")
-    ax.legend(title="")
-
-    return fig
-
-
-
 def validation_comparison_chart(results, baseline):
     """
     Create a bar chart comparing the mean test ratings
@@ -270,4 +225,92 @@ def validation_comparison_chart(results, baseline):
     fig.tight_layout()
 
     return fig
+
+
+GROUP_LABELS = {
+    "all_recipes": "All Rated Recipes",
+    "top_recipes": "Bayesian Top 100"
+}
+
+
+def category_average_rating_chart(stats, categories, title):
+    """
+    Create a bar chart showing the average rating across categories.
+
+    Parameters
+    ----------
+    stats : pandas.DataFrame
+        DataFrame containing the statistics for each category.
+    categories : list
+        Categories in the order to display.
+    title : str
+        Chart title.
+
+    Returns
+    -------
+    matplotlib.figure.Figure
+        The average rating comparison chart.
+    """
+    data = stats.reindex(categories).reset_index()
+
+    fig, ax = plt.subplots(figsize=(9, 5))
+
+    sns.barplot(
+        data=data,
+        x=data.columns[0],
+        y="average_rating",
+        ax=ax
+    )
+
+    apply_style(
+        ax,
+        title,
+        "Category",
+        "Average Rating"
+    )
+
+    ax.set_ylim(4.0, 5.0)
+
+    fig.tight_layout()
+
+    return fig
+
+
+def category_shares_chart(shares, categories, title, xlabel):
+    """Draw grouped bars comparing category shares.
+
+    shares: table with one row per category and the columns
+    'all_recipes' and 'top_recipes' (percentages).
+    categories: category names in the order to display.
+    """
+
+    data = shares.reindex(categories).rename_axis("Category").reset_index()
+
+    data = data.melt(
+        id_vars="Category",
+        var_name="Group",
+        value_name="Percentage"
+    )
+    data["Group"] = data["Group"].map(GROUP_LABELS)
+
+    fig, ax = plt.subplots(figsize=(9, 5))
+
+    sns.barplot(
+        data=data,
+        x="Category",
+        y="Percentage",
+        hue="Group",
+        ax=ax
+    )
+
+    for container in ax.containers:
+        ax.bar_label(container, fmt="%.1f", padding=2)
+
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("Percentage of Recipes (%)")
+    ax.legend(title="")
+
+    return fig
+
 
