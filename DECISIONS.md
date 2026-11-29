@@ -50,6 +50,8 @@ The parameter `m`, which controls how strongly recipes with few ratings are pull
 
 This is a data-driven choice, but it is not a universally optimal value. Choosing a different threshold could change the resulting ranking. 
 
+A sensitivity check on the top 10 recipes, with the 75th, 90th and 95th percentiles (m = 4, 9 and 14), shows that the first recipe is the same in all cases and that 7 and 9 recipes out of 10 are shared with the 90th percentile.
+
 ## 6. Validation of the rankings
 
 To check which ranking identifies recipes that users actually like, the valid ratings are randomly split into two halves (train and test, seed 42, so the split is reproducible).
