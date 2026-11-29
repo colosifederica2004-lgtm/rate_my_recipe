@@ -15,7 +15,7 @@ def load_project_summary():
     """Count recipes, excluded zero ratings, valid ratings, rated recipes."""
 
     recipes = load_recipes_with_stats(recipe_columns=["id"], how="left")
-    interactions = load_interactions(usecols=["rating"]) 
+    interactions = load_interactions(usecols=["rating"])
 
     total_recipes = len(recipes)
     zero_ratings = int((interactions["rating"] == 0).sum())
