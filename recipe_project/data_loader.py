@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
-
+import gdown
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -11,6 +11,13 @@ DATA_DIR = PROJECT_ROOT / "data"
 
 RECIPES_FILE = "RAW_recipes.csv"
 INTERACTIONS_FILE = "RAW_interactions.csv"
+
+
+# Google Drive dataset IDs
+GOOGLE_DRIVE_FILES = {
+    RECIPES_FILE: "1yxdDImJ79ZbEs22b4h7rq0C_MMvCa6L0",
+    INTERACTIONS_FILE: "176MPqdlP2hXtFg1KSsFtFHxpUyMvUkZ3",
+}
 
 
 # Required columns for each dataset
@@ -30,6 +37,57 @@ REQUIRED_COLUMNS = {
         "review",
     },
 }
+
+
+def ensure_dataset(file_name, data_dir=DATA_DIR):
+    """Download a dataset from Google Drive if it is missing."""
+
+    if file_name not in GOOGLE_DRIVE_FILES:
+        raise ValueError(f"Unsupported dataset: {file_name}")
+
+    data_dir = Path(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    path = data_dir / file_name
+
+    # Keep local datasets: download only if missing.
+    if path.is_file() and path.stat().st_size > 0:
+        return path
+
+    file_id = GOOGLE_DRIVE_FILES[file_name]
+    temporary_path = data_dir / f"{file_name}.part"
+
+    print(f"Downloading {file_name} from Google Drive...")
+
+    try:
+        downloaded = gdown.download(
+            id=file_id,
+            output=str(temporary_path),
+            quiet=False,
+        )
+
+        if downloaded is None or not temporary_path.is_file():
+            raise RuntimeError("Google Drive download failed.")
+
+        if temporary_path.stat().st_size == 0:
+            raise RuntimeError("Downloaded file is empty.")
+
+        # Move the completed download to its final filename.
+        temporary_path.replace(path)
+
+        print(f"{file_name} downloaded successfully.")
+
+    except Exception as error:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+        raise RuntimeError(
+            f"Unable to download {file_name} from Google Drive. "
+            "Check that the file is shared with 'Anyone with the link' "
+            "as Viewer."
+        ) from error
+
+    return path
 
 
 def load_csv(file_name, data_dir=DATA_DIR, usecols=None):
@@ -66,12 +124,7 @@ def load_csv(file_name, data_dir=DATA_DIR, usecols=None):
 
     path = Path(data_dir) / file_name
 
-    if not path.is_file():
-        raise FileNotFoundError(
-            f"Dataset not found: {path}\n"
-            "Download the Food.com datasets and place them "
-            "inside the data/ folder."
-        )
+    path = ensure_dataset(file_name, data_dir)
 
     try:
         # Read the header first to validate the dataset structure
