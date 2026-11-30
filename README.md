@@ -73,7 +73,7 @@ The dataset contains two files:
 - `RAW_recipes.csv`: recipe information, including names, preparation time, ingredients and tags.
 - `RAW_interactions.csv`: user interactions, including recipe IDs and ratings.
 
-The original dataset files are not included in the repository because of their size. They must be downloaded separately and placed in the `data/` directory.
+The original dataset files are not included in the repository because of their size. They are downloaded automatically from Google Drive the first time the application is run. They can also be downloaded manually from Kaggle and placed in the data/ directory.
 
 ## 🧰 Libraries
 
@@ -86,6 +86,7 @@ The original dataset files are not included in the repository because of their s
 | `plotly` | Interactive charts in the application. |
 | `streamlit` | Building the interactive web application. |
 | `jupyterlab` | Running the notebooks. |
+| `gdown` | Downloading the datasets from Google Drive when they are missing. |
 
 Exact dependencies are listed in `requirements.txt`.
 
@@ -122,7 +123,7 @@ The project was developed with Python 3.14.
    pip install -r requirements.txt
    ```
 
-5. Download the Food.com dataset from Kaggle and place the following files inside the `data/` directory:
+5. (Optional) Download the Food.com dataset from Kaggle and place the following files inside the `data/` directory. If you skip this step, the files are downloaded automatically from Google Drive the first time the application is run (an internet connection is required):
 
    ```text
    data/

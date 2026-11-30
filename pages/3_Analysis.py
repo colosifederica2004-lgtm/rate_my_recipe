@@ -46,6 +46,9 @@ def run_validation():
     return evaluate_rankings(train, test)
 
 
+# --------------------------------------------------
+# RANKING CALCULATION
+# --------------------------------------------------
 # Load data
 recipes_with_stats = load_analysis_data()
 
