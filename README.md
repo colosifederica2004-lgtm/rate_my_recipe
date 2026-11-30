@@ -144,6 +144,15 @@ The application will be available at:
 
 Use the sidebar to navigate between the different pages.
 
+## Live Application
+
+You can access the deployed Streamlit application here:
+
+**[Rate My Recipe – Open the App](https://colosifederica2004-lgtm-rate-my-recipe-app-ghvcos.streamlit.app/)**
+
+The application is deployed using Streamlit Community Cloud.
+
+
 ### 📓 The notebooks
 
 The project includes two Jupyter notebooks documenting the data analysis process:
